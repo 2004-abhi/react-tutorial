@@ -23,29 +23,76 @@
 
 // Example 2
 
-import { useRef, useState } from "react"
+// import { useRef, useState } from "react"
+// const App = () => {
+
+//   let [count,setCount] = useState(0)
+//   let countRef = useRef(0)
+
+//   function handlestate(){
+//     setCount(count+1)
+//   }
+
+//   function handleref(){
+//     countRef.current = countRef.current+1
+//     console.log(countRef.current);
+    
+//   }
+//   return (
+//     <div>
+//       <p>State Count : {count}</p>
+//       <button onClick={handlestate}>State Increment</button>
+
+//       <p>Ref Count : {countRef.current}</p>
+//       <button onClick={handleref}>Ref Increment</button>
+//     </div>
+//   )
+// }
+// export default App
+
+
+
+import React from 'react'
+import { useState } from 'react'
 const App = () => {
-
-  let [count,setCount] = useState(0)
-  let countRef = useRef(0)
-
-  function handlestate(){
-    setCount(count+1)
+  let [name,setName]=useState("")
+  let [password,setPassword]=useState("")
+  function handlename(event){
+    // console.log(event.target); //input
+    // console.log(event.target.value);  //gives value
+  setName(event.target.value)    
+    
+  }
+  function handlesubmit(event){
+    event.preventDefault()
+    console.log(name);
+    console.log(password);
+    
+    
   }
 
-  function handleref(){
-    countRef.current = countRef.current+1
-    console.log(countRef.current);
-    
+  function handlepassword(event){
+    setPassword(event.target.value)
+
   }
   return (
     <div>
-      <p>State Count : {count}</p>
-      <button onClick={handlestate}>State Increment</button>
+      <form onSubmit={handlesubmit}>
+        <label htmlFor="">User Name :</label>
+        <input value={name} onChange={handlename} type="text" />
+        <br /><br />
+        <button>Submit</button>
 
-      <p>Ref Count : {countRef.current}</p>
-      <button onClick={handleref}>Ref Increment</button>
+        
+        <br /><br />
+
+        <label htmlFor="">Password :</label>
+        <input type="text" value={password} onChange={handlepassword} />
+        <br /><br />
+        <button>Submit</button>
+      </form>
     </div>
   )
 }
+
 export default App
