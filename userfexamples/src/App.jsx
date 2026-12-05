@@ -132,31 +132,54 @@
 // export default App
 
 // ---------------------------------
-//controlled form using check box
+//controlled form using radio
 
-import React, { useState } from 'react'
+// import React, { useState } from 'react'
+
+// const App = () => {
+//   let [payment,setRadio]=useState("UPI")
+//   function handleradio(event){
+//     setRadio(event.target.value)
+//   }
+//   function handlesubmit(event){
+//     event.preventDefault()
+//     console.log(payment);
+    
+//   }
+//   return (
+//     <div>
+//       <form onSubmit={handlesubmit}>
+//         <label htmlFor="">Payment Method :</label>
+//         <input onChange={handleradio} type="radio" name='payment' value="CASH" checked={payment=="CASH"}/>CASH
+//         <input onChange={handleradio} type="radio" name='payment' value="CARD" checked={payment=="CARD"}/>CARD
+//         <input onChange={handleradio} type="radio" name='payment' value="UPI" checked={payment=="UPI"}/>UPI
+//         <br /><br />
+//         <button>Submit</button>
+//       </form>
+
+//     </div>
+//   )
+// }
+
+// export default App
+
+
+// ---------------------------------
+// form check box
+
+
+import React from 'react'
 
 const App = () => {
-  let [payment,setRadio]=useState("UPI")
-  function handleradio(event){
-    setRadio(event.target.value)
-  }
-  function handlesubmit(event){
-    event.preventDefault()
-    console.log(payment);
-    
-  }
   return (
     <div>
       <form onSubmit={handlesubmit}>
-        <label htmlFor="">Payment Method :</label>
-        <input onChange={handleradio} type="radio" name='payment' value="CASH" checked={payment=="CASH"}/>CASH
-        <input onChange={handleradio} type="radio" name='payment' value="CARD" checked={payment=="CARD"}/>CARD
-        <input onChange={handleradio} type="radio" name='payment' value="UPI" checked={payment=="UPI"}/>UPI
-        <br /><br />
-        <button>Submit</button>
+        <label htmlFor="">Skills</label>
+        <input type="checkbox" />
+        <input type="checkbox" />
+        <input type="checkbox" />
+        <input type="checkbox" />
       </form>
-
     </div>
   )
 }
